@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نتيجة التحليل</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6e8e6e 0%, #a3c1a3 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2c5c2c;
+            text-align: center;
+        }
+        .results {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        .result-item {
+            padding: 10px;
+            margin: 10px 0;
+            background: #e8f5e8;
+            border-radius: 5px;
+        }
+        .back-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 نتيجة تحليل النبتة</h1>
+        
+        <div class="results">
+            <h3>التوقعات:</h3>
+            {% for result in results %}
+            <div class="result-item">
+                <strong>{{ result.1 }}</strong> 
+                <span style="color: #2c5c2c; float: left;">
+                    {{ "%.2f"|format(result.2*100) }}%
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <img src="{{ url_for('static', filename='uploads/' + image_file) }}" 
+             width="300" style="border-radius: 10px; margin: 20px 0;">
+        
+        <br>
+        <a href="/" class="back-btn">⟵ رجوع للصفحة الرئيسية</a>
+    </div>
+</body>
+</html>
